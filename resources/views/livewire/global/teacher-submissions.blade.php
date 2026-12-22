@@ -35,6 +35,8 @@
     <button
         type="button"
         @click="openModal()"
+        x-show="count > 0"
+        x-cloak
         class="relative btn btn-circle btn-lg bg-blue-400 text-white shadow-lg transition-transform"
         :class="bounce ? 'animate-bounce' : ''"
         aria-label="Ver entregas pendentes"
@@ -193,7 +195,7 @@
                                     <p class="text-sm font-semibold text-gray-900 truncate">{{ $missing['student'] }}</p>
                                     <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">
                                         <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-                                        Não enviou
+                                        Não entregou
                                     </span>
                                 </div>
                                 <p class="text-sm text-gray-700 mt-0.5 line-clamp-1">{{ $missing['activity'] }}</p>

@@ -110,10 +110,6 @@ new class extends Component {
                 <x-mary-icon name="o-magnifying-glass" class="w-5 h-5 text-gray-600" />
             </button>
 
-            {{-- Notifications --}}
-            <livewire:global.notification-bell :user-type="$userType" :notifiable-id="$authenticated?->id" />
-
-
             {{-- Divider --}}
             <div class="w-px h-8 bg-gray-200 mx-2"></div>
 

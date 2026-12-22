@@ -359,7 +359,7 @@ new class extends Component {
     {{-- Coluna esquerda: lista de alunos que entregaram --}}
     <div class="w-1/3 border-r border-gray-200 pr-4 overflow-y-auto max-h-[75vh]" id="teacher-deliveries-list">
         <div class="mb-3 flex flex-wrap gap-1" id="teacher-deliveries-filters">
-            @foreach (['all' => 'Todos', 'pending' => 'Pendentes', 'corrected' => 'Corrigidas'] as $key => $label)
+            @foreach (['all' => 'Todos', 'pending' => 'Não entregues', 'corrected' => 'Corrigidas'] as $key => $label)
                 <button wire:click="$set('filter', '{{ $key }}')"
                     data-delivery-filter="{{ $key }}"
                     class="btn btn-xs {{ $filter === $key ? 'btn-primary' : 'btn-ghost border' }}">

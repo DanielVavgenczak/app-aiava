@@ -166,7 +166,7 @@ it('lista apenas alunos ativos sem envio nas atividades com entregas', function 
         ->assertSeeHtml('data-missing-classe="Turma 9A"')
         ->assertSee('Aluno Sem Envio')
         ->assertSee('Turma 9A')
-        ->assertSee('Não enviou')
+        ->assertSee('Não entregou')
         ->assertSee('Prazo: '.$deadline->format('d/m/Y'))
         ->assertDontSee('Aguardando envio')
         ->assertSeeHtml('data-missing-alert')

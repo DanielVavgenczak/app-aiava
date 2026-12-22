@@ -137,7 +137,48 @@ new class extends Component {
                 <h3 class="text-lg font-semibold mb-3">Acesso do aluno</h3>
                 <label class="text-sm font-medium text-gray-500">Senha temporária</label>
                 @if ($temporaryPassword)
-                    <div x-data="{ copied: false }" class="flex items-center gap-2 mt-1">
+                    <div
+                        x-data="{
+                            copied: false,
+                            async copyPassword() {
+                                const text = this.$refs.password.textContent.trim();
+                                let ok = false;
+
+                                try {
+                                    if (navigator.clipboard?.writeText) {
+                                        await navigator.clipboard.writeText(text);
+                                        ok = true;
+                                    }
+                                } catch (e) {
+                                    ok = false;
+                                }
+
+                                if (!ok) {
+                                    const input = document.createElement('textarea');
+                                    input.value = text;
+                                    input.setAttribute('readonly', '');
+                                    input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+                                    document.body.appendChild(input);
+                                    input.select();
+                                    input.setSelectionRange(0, input.value.length);
+
+                                    try {
+                                        ok = document.execCommand('copy');
+                                    } catch (e) {
+                                        ok = false;
+                                    }
+
+                                    input.remove();
+                                }
+
+                                if (!ok) return;
+
+                                this.copied = true;
+                                setTimeout(() => { this.copied = false; }, 1500);
+                            },
+                        }"
+                        class="flex items-center gap-2 mt-1"
+                    >
                         <code
                             x-ref="password"
                             class="px-3 py-1 rounded bg-white border border-gray-200 font-mono text-base"
@@ -146,7 +187,7 @@ new class extends Component {
                             type="button"
                             class="btn btn-sm btn-ghost"
                             title="Copiar senha"
-                            x-on:click="navigator.clipboard.writeText($refs.password.textContent); copied = true; setTimeout(() => copied = false, 1500)"
+                            x-on:click="copyPassword()"
                         >
                             <span x-show="!copied"><x-mary-icon name="o-clipboard-document" class="w-4 h-4" /></span>
                             <span x-show="copied" x-cloak class="text-xs text-green-600">Copiado!</span>

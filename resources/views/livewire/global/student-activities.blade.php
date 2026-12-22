@@ -43,6 +43,8 @@
     <button
         type="button"
         @click="openModal()"
+        x-show="count > 0"
+        x-cloak
         class="relative btn btn-circle btn-lg bg-blue-400 text-white shadow-lg transition-transform"
         :class="bounce ? 'animate-bounce' : ''"
         aria-label="Ver atividades"
